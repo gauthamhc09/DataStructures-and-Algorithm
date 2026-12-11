@@ -36,48 +36,76 @@ class LinkedList:
         if self.length == 0:
             return None
         temp = self.head
-        prev = self.head
-        while (temp.next):
-            prev = temp
+        pre = self.head
+        while(temp.next):
+            pre = temp
             temp = temp.next
-        self.tail = prev
+        self.tail = pre
         self.tail.next = None
         self.length -= 1
         if self.length == 0:
             self.head = None
             self.tail = None
-            self.length = 0
         return temp
+
+    def prepend(self, value):
+        new_node = Node(value)
+        if self.length == 0:
+            self.head = new_node
+            self.tail = new_node
+        else:
+            new_node.next = self.head
+            self.head = new_node
+        self.length += 1
+        return True
+
+    def pop_first(self):
+        if self.length == 0:
+            return None
+        prev = self.head
+        temp = self.head.next
+        self.head = temp
+        prev.next = None
+        self.length -= 1
+        if self.length == 0:
+            self.tail = None
+        return prev
+
         
+
+
 
 
 my_linked_list = LinkedList(1)
 my_linked_list.append(2)
 my_linked_list.append(3)
 
-print('Popped:', my_linked_list.pop().value)
-print('Tail:', my_linked_list.tail.value)
+popped = my_linked_list.pop_first()
+print('Popped:', popped.value)
+print('Popped node next:', popped.next)
+print('Head:', my_linked_list.head.value)
 print('Length:', my_linked_list.length)
 my_linked_list.print_list()
 
-my_linked_list.pop()
-print('Popped:', my_linked_list.pop().value)
+my_linked_list.pop_first()
+print('Popped:', my_linked_list.pop_first().value)
 print('Head:', my_linked_list.head)
 print('Tail:', my_linked_list.tail)
-print('Pop on empty list:', my_linked_list.pop())
+print('Pop first on empty list:', my_linked_list.pop_first())
 
 
 
 """
     EXPECTED OUTPUT:
     ----------------
-    Popped: 3
-    Tail: 2
-    Length: 2
-    1 -> 2
     Popped: 1
+    Popped node next: None
+    Head: 2
+    Length: 2
+    2 -> 3
+    Popped: 3
     Head: None
     Tail: None
-    Pop on empty list: None
+    Pop first on empty list: None
 
 """
