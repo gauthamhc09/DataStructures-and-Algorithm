@@ -62,50 +62,86 @@ class LinkedList:
     def pop_first(self):
         if self.length == 0:
             return None
-        prev = self.head
-        temp = self.head.next
-        self.head = temp
-        prev.next = None
+        temp = self.head
+        self.head = self.head.next
+        temp.next = None
         self.length -= 1
         if self.length == 0:
             self.tail = None
-        return prev
+        return temp
 
+    def get(self, index):
+        if index < 0 or index >= self.length:
+            return None
+        temp = self.head
+        for _ in range(index):
+            temp = temp.next
+        return temp
+        
+    def set_value(self, index, value):
+        temp = self.get(index)
+        if temp:
+            temp.value = value
+            return True
+        return False
+    
+    def insert(self, index, value):
+        if index < 0 or index > self.length:
+            return False
+        if index == 0:
+            return self.prepend(value)
+        if index == self.length:
+            return self.append(value)
+        new_node = Node(value)
+        temp = self.get(index - 1)
+        new_node.next = temp.next
+        temp.next = new_node
+        self.length += 1   
+        return True  
+
+    def remove(self, index):
+        if index < 0 or index >= self.length:
+            return None
+        if index == 0:
+            return self.pop_first()
+        if index == (self.length - 1):
+            return self.pop()
+        
+        prev = self.get(index - 1)
+        temp = prev.next
+        prev.next = temp.next
+        self.length -= 1
+        return temp
         
 
 
-
-
-my_linked_list = LinkedList(1)
-my_linked_list.append(2)
+my_linked_list = LinkedList(11)
 my_linked_list.append(3)
+my_linked_list.append(23)
+my_linked_list.append(7)
 
-popped = my_linked_list.pop_first()
-print('Popped:', popped.value)
-print('Popped node next:', popped.next)
-print('Head:', my_linked_list.head.value)
+removed = my_linked_list.remove(2)
+print('Removed index 2:', removed.value)
+print('Removed node next:', removed.next)
+print('Remove index 3:', my_linked_list.remove(3))
+print('Removed index 0:', my_linked_list.remove(0).value)
+print('Removed index 1:', my_linked_list.remove(1).value)
+print('Tail:', my_linked_list.tail.value)
 print('Length:', my_linked_list.length)
 my_linked_list.print_list()
-
-my_linked_list.pop_first()
-print('Popped:', my_linked_list.pop_first().value)
-print('Head:', my_linked_list.head)
-print('Tail:', my_linked_list.tail)
-print('Pop first on empty list:', my_linked_list.pop_first())
 
 
 
 """
     EXPECTED OUTPUT:
     ----------------
-    Popped: 1
-    Popped node next: None
-    Head: 2
-    Length: 2
-    2 -> 3
-    Popped: 3
-    Head: None
-    Tail: None
-    Pop first on empty list: None
+    Removed index 2: 23
+    Removed node next: None
+    Remove index 3: None
+    Removed index 0: 11
+    Removed index 1: 7
+    Tail: 3
+    Length: 1
+    3
 
 """
