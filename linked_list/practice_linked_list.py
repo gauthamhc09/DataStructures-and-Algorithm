@@ -104,30 +104,47 @@ class LinkedList:
             return None
         if index == 0:
             return self.pop_first()
-        if index == (self.length - 1):
+        if index == self.length - 1:
             return self.pop()
-        
-        prev = self.get(index - 1)
-        temp = prev.next
-        prev.next = temp.next
+        pre = self.get(index - 1)
+        temp = pre.next
+        pre.next = temp.next
+        temp.next = None
         self.length -= 1
         return temp
+
+    def reverse(self):
+        if self.length == 0:
+            return None
         
+        temp = self.head
+        self.head = self.tail
+        self.tail = temp
+        
+        prev = None
+        after = None
+        
+        for _ in range(self.length):
+            after = temp.next
+            temp.next = prev
+            prev = temp
+            temp = after
+        return True
+            
+  
 
 
-my_linked_list = LinkedList(11)
+
+my_linked_list = LinkedList(1)
+my_linked_list.append(2)
 my_linked_list.append(3)
-my_linked_list.append(23)
-my_linked_list.append(7)
+my_linked_list.append(4)
 
-removed = my_linked_list.remove(2)
-print('Removed index 2:', removed.value)
-print('Removed node next:', removed.next)
-print('Remove index 3:', my_linked_list.remove(3))
-print('Removed index 0:', my_linked_list.remove(0).value)
-print('Removed index 1:', my_linked_list.remove(1).value)
+my_linked_list.reverse()
+
+print('Head:', my_linked_list.head.value)
 print('Tail:', my_linked_list.tail.value)
-print('Length:', my_linked_list.length)
+print('Tail next:', my_linked_list.tail.next)
 my_linked_list.print_list()
 
 
@@ -135,13 +152,9 @@ my_linked_list.print_list()
 """
     EXPECTED OUTPUT:
     ----------------
-    Removed index 2: 23
-    Removed node next: None
-    Remove index 3: None
-    Removed index 0: 11
-    Removed index 1: 7
-    Tail: 3
-    Length: 1
-    3
+    Head: 4
+    Tail: 1
+    Tail next: None
+    4 -> 3 -> 2 -> 1
 
 """
