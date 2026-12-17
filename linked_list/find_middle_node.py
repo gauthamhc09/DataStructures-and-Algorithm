@@ -23,22 +23,14 @@ class LinkedList:
 
 
     def find_middle_node(self):
-        if self.head == 0:
-            return None
         slow = self.head
         fast = self.head
-        temp = slow.next
-        while(fast.next):
+        while fast and fast.next:
             slow = slow.next
-            temp = slow.next
-            fast = temp.next
+            fast = fast.next.next
         return slow
         
         
-
-
-
-
 # Odd number of nodes: 1 -> 2 -> 3 -> 4 -> 5
 odd_list = LinkedList(1)
 odd_list.append(2)
