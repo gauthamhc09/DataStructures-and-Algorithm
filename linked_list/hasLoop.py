@@ -32,7 +32,7 @@ class LinkedList:
             while fast and fast.next:
                 slow = slow.next
                 fast = fast.next.next
-                if slow == fast and slow == tempHead.next:
+                if slow == fast:
                     return True
             return False
                 
@@ -48,13 +48,13 @@ loop_list.tail.next = loop_list.head.next
 print( loop_list.has_loop() )
 
 
-# # No loop: 1 -> 2 -> 3 -> 4 -> None
-# no_loop_list = LinkedList(1)
-# no_loop_list.append(2)
-# no_loop_list.append(3)
-# no_loop_list.append(4)
+# No loop: 1 -> 2 -> 3 -> 4 -> None
+no_loop_list = LinkedList(1)
+no_loop_list.append(2)
+no_loop_list.append(3)
+no_loop_list.append(4)
 
-# print( no_loop_list.has_loop() )
+print( no_loop_list.has_loop() )
 
 
 
